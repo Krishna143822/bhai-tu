@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Diagnostics</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #050b08;
+  color: #54ff91;
+  font-family: monospace;
+}
+
+.panel {
+  width: 100%;
+  max-width: 430px;
+  padding: 25px;
+  border: 1px solid #176c39;
+  border-radius: 18px;
+  background: #08150d;
+  box-shadow: 0 0 35px #00ff5930;
+  text-align: center;
+}
+
+h2 {
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  color: #8bab96;
+  font-size: 12px;
+}
+
+.track {
+  height: 12px;
+  overflow: hidden;
+  background: #183021;
+  border-radius: 20px;
+  margin-top: 24px;
+}
+
+#bar {
+  height: 100%;
+  width: 0;
+  background: #54ff91;
+  transition: width .5s;
+}
+
+#percent {
+  text-align: right;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#freeze {
+  padding: 20px 0;
+  animation: glitch .15s infinite alternate;
+}
+
+.monkey {
+  font-size: 100px;
+}
+
+.warning {
+  color: #ff5555;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+#result {
+  padding: 20px 0;
+}
+
+#result h1 {
+  color: #ffdf57;
+  font-size: 29px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 22px;
+  background: #54ff91;
+  color: #061108;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+@keyframes glitch {
+  from { transform: translateX(-2px); }
+  to { transform: translateX(2px); }
+}
+</style>
+</head>
+
+<body>
+
+<main class="panel">
+
+  <h2>DEVICE DIAGNOSTICS</h2>
+  <p class="subtitle">VISUAL DEMONSTRATION MODE</p>
+
+  <section id="scan">
+    <p id="status">Initializing demo...</p>
+
+    <div class="track">
+      <div id="bar"></div>
+    </div>
+
+    <p id="percent">0%</p>
+  </section>
+
+  <section id="freeze" class="hidden">
+    <div class="monkey">🐒</div>
+    <p class="warning">SYSTEM NOT RESPONDING!</p>
+    <p>Wait... what just happened?</p>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="monkey">🐒</div>
+    <h1>BROOO! 😂</h1>
+    <h2>YOU GOT PRANKED!</h2>
+
+    <p>Your phone is perfectly fine.</p>
+    <p>Nothing was accessed, scanned or recorded.</p>
+
+    <button onclick="startPrank()">TRY AGAIN 😂</button>
+  </section>
+
+  <p class="subtitle">A harmless visual prank.</p>
+
+</main>
+
+<script>
+const messages = [
+  "Starting visual simulation...",
+  "Preparing dramatic effects...",
+  "Checking imaginary firewall...",
+  "Almost there...",
+  "Finishing simulation..."
+];
+
+const delay = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+async function startPrank() {
+  const scan = document.getElementById("scan");
+  const freeze = document.getElementById("freeze");
+  const result = document.getElementById("result");
+  const bar = document.getElementById("bar");
+  const status = document.getElementById("status");
+  const percent = document.getElementById("percent");
+
+  scan.classList.remove("hidden");
+  freeze.classList.add("hidden");
+  result.classList.add("hidden");
+
+  bar.style.width = "0%";
+  percent.textContent = "0%";
+
+  for (let i = 0; i < 5; i++) {
+    status.textContent = messages[i];
+    bar.style.width = ((i + 1) * 20) + "%";
+    percent.textContent = ((i + 1) * 20) + "%";
+    await delay(750);
+  }
+
+  scan.classList.add("hidden");
+  freeze.classList.remove("hidden");
+
+  // A one-second visual pause only.
+  // The phone and browser remain responsive.
+  await delay(1000);
+
+  freeze.classList.add("hidden");
+  result.classList.remove("hidden");
+}
+
+startPrank();
+</script>
+
+</body>
+</html>
+
